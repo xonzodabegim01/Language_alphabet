@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WORLD ALPHABET — Learn Every Letter. Discover Every Language.</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <!-- ==================== NAVBAR ==================== -->
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo" data-page="home">
+                <i class="fa-solid fa-globe"></i>
+                <span>WORLD <strong>ALPHABET</strong></span>
+            </a>
+
+            <nav class="nav-menu" id="navMenu">
+                <ul class="nav-links">
+                    <li><a href="#home" class="nav-link active" data-page="home" data-i18n="nav_home">Bosh sahifa</a></li>
+                    <li><a href="#languages" class="nav-link" data-page="languages" data-i18n="nav_languages">Tillar</a></li>
+                    <li><a href="#countries" class="nav-link" data-page="countries" data-i18n="nav_countries">Mamlakatlar</a></li>
+                    <li><a href="#alphabet-view" class="nav-link" data-page="alphabet-view" data-i18n="nav_alphabet">Alifbo</a></li>
+                    <li><a href="#vocabulary" class="nav-link" data-page="vocabulary" data-i18n="nav_vocabulary">So‘zlar</a></li>
+                    <li><a href="#writing-pad" class="nav-link" data-page="writing-pad" data-i18n="nav_writing">Yozish</a></li>
+                    <li><a href="#quizzes" class="nav-link" data-page="quizzes" data-i18n="nav_quiz">Test</a></li>
+                    <li><a href="#about" class="nav-link" data-page="about" data-i18n="nav_about">Haqida</a></li>
+                    <li><a href="#favorites" class="nav-link" data-page="favorites" data-i18n="nav_favorites"><i class="fa-solid fa-star"></i></a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <div class="search-box">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" id="globalSearchInput" placeholder="Til yoki harf qidirish..." data-i18n-ph="search_ph">
+                </div>
+
+                <select id="siteLangSelect" class="site-lang-select" aria-label="Interfeys tili">
+                    <option value="uz">🇺🇿 O‘zbekcha</option>
+                    <option value="en">🇬🇧 English</option>
+                    <option value="ru">🇷🇺 Русский</option>
+                </select>
+
+                <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Tun/Kun rejimi">
+                    <i class="fa-solid fa-moon" id="themeIcon"></i>
+                </button>
+
+                <button class="hamburger" id="hamburger" aria-label="Menyu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="main-content">
+
+        <!-- HOME PAGE -->
+        <section id="page-home" class="page-section active">
+            <div class="hero-section">
+                <div class="hero-text">
+                    <span class="hero-badge"><i class="fa-solid fa-sparkles"></i> 30 ta Jahon Tili Bir Joyda</span>
+                    <h1 data-i18n="hero_title">Learn Every Letter. Discover Every Language.</h1>
+                    <p data-i18n="hero_desc">Dunyodagi eng mashhur 30 ta tilning alifbosi, talaffuzi, yozilishi, so‘zlari va grammatikasini professional darajada o‘rganing.</p>
+                    <div class="hero-btns">
+                        <button class="btn btn-primary" onclick="switchPage('languages')" data-i18n="hero_btn_start">Tillarni o‘rganish</button>
+                        <button class="btn btn-outline" onclick="switchPage('quizzes')" data-i18n="hero_btn_quiz">Testlarni sinash</button>
+                    </div>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <h3>30+</h3>
+                        <p data-i18n="stat_langs">O‘rganish tillari</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>1000+</h3>
+                        <p data-i18n="stat_letters">Harflar va belgilar</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>5000+</h3>
+                        <p data-i18n="stat_words">Lug‘at va misollar</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container section-padding">
+                <div class="section-title-wrapper">
+                    <h2 data-i18n="feat_title">Mashhur Tillar</h2>
+                    <p data-i18n="feat_subtitle">Eng ko‘p o‘rganiladigan tillardan birini tanlang va o‘rganishni boshlang.</p>
+                </div>
+                <div class="languages-grid" id="featuredLanguagesGrid"></div>
+            </div>
+        </section>
+
+        <!-- LANGUAGES PAGE -->
+        <section id="page-languages" class="page-section">
+            <div class="container section-padding">
+                <div class="section-title-wrapper">
+                    <h2 data-i18n="langs_page_title">30 ta Jahon Tili</h2>
+                    <p data-i18n="langs_page_subtitle">O‘zingiz qiziqqan tilni tanlang va uning alifbosi hamda madaniyati bilan tanishing.</p>
+                </div>
+                <div class="filter-bar" id="langFilterBar">
+                    <button class="filter-chip active" data-filter="all" data-i18n="filter_all">Barchasi</button>
+                    <button class="filter-chip" data-filter="latin" data-i18n="filter_latin">Lotin</button>
+                    <button class="filter-chip" data-filter="cyrillic" data-i18n="filter_cyrillic">Kirill</button>
+                    <button class="filter-chip" data-filter="asian" data-i18n="filter_asian">Osiyo / Logografik</button>
+                    <button class="filter-chip" data-filter="abjad" data-i18n="filter_abjad">Arab / Ibroniy</button>
+                </div>
+                <div class="languages-grid" id="allLanguagesGrid"></div>
+            </div>
+        </section>
+
+        <!-- LANGUAGE DETAIL PAGE -->
+        <section id="page-language-detail" class="page-section">
+            <div class="container section-padding">
+                <button class="btn-back" onclick="switchPage('languages')"><i class="fa-solid fa-arrow-left"></i> <span data-i18n="back_to_langs">Tillarga qaytish</span></button>
+                
+                <div class="lang-detail-header" id="langDetailHeader"></div>
+
+                <div class="detail-tabs">
+                    <button class="detail-tab-btn active" data-target="tab-alphabet" data-i18n="tab_alphabet">Alifbo & Harflar</button>
+                    <button class="detail-tab-btn" data-target="tab-vocabulary" data-i18n="tab_vocabulary">Lug‘at & So‘zlar</button>
+                    <button class="detail-tab-btn" data-target="tab-phrases" data-i18n="tab_phrases">Salomlashish & Gaplar</button>
+                    <button class="detail-tab-btn" data-target="tab-grammar" data-i18n="tab_grammar">Grammatika</button>
+                </div>
+
+                <div class="detail-content-area">
+                    <div id="tab-alphabet" class="tab-pane active">
+                        <h3 data-i18n="alphabet_grid_title">Alifbo Harflari va Belgilari</h3>
+                        <p class="text-muted" data-i18n="alphabet_hint">Har bir harf ustiga bosib talaffuzi, misollar va yozilishini ko‘ring.</p>
+                        <div class="alphabet-grid" id="langAlphabetGrid"></div>
+                    </div>
+
+                    <div id="tab-vocabulary" class="tab-pane">
+                        <h3 data-i18n="vocab_title">Asosiy So‘zlar Lug‘ati</h3>
+                        <div class="vocabulary-grid" id="langVocabularyGrid"></div>
+                    </div>
+
+                    <div id="tab-phrases" class="tab-pane">
+                        <h3 data-i18n="phrases_title">Kundalik Salomlashish va Iboralar</h3>
+                        <div class="phrases-list" id="langPhrasesList"></div>
+                    </div>
+
+                    <div id="tab-grammar" class="tab-pane">
+                        <h3 data-i18n="grammar_title">Grammatikaga Kirish</h3>
+                        <div class="grammar-card" id="langGrammarContent"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- COUNTRIES PAGE -->
+        <section id="page-countries" class="page-section">
+            <div class="container section-padding">
+                <div class="section-title-wrapper">
+                    <h2 data-i18n="countries_title">Dunyo Mamlakatlari va Tillar</h2>
+                    <p data-i18n="countries_subtitle">Har bir til qaysi davlatlarda rasmiy ekanligi va madaniy ma'lumotlar.</p>
+                </div>
+                <div class="countries-grid" id="countriesGrid"></div>
+            </div>
+        </section>
+
+        <!-- ALPHABET COMPARISON -->
+        <section id="page-alphabet-view" class="page-section">
+            <div class="container section-padding">
+                <div class="section-title-wrapper">
+                    <h2 data-i18n="alphabets_title">Jahon Alifbolari Tizimlari</h2>
+                    <p data-i18n="alphabets_subtitle">Lotin, Kirill, Arab abjadi, Osiyo logograflari va boshqa yozuv turlarini solishtiring.</p>
+                </div>
+                <div class="alphabets-comparison-container" id="alphabetsComparisonContainer"></div>
+            </div>
+        </section>
+
+        <!-- VOCABULARY HUB -->
+        <section id="page-vocabulary" class="page-section">
+            <div class="container section-padding">
+                <div class="section-title-wrapper">
+                    <h2 data-i18n="vocab_hub_title">Xalqaro So‘zlar Markazi</h2>
+                    <p data-i18n="vocab_hub_subtitle">Barcha tillardagi eng kerakli so‘zlar bazasi.</p>
+                </div>
+                <div class="search-filter-row">
+                    <select id="hubLangSelect" class="form-input"></select>
+                    <input type="text" id="hubSearchInput" class="form-input" placeholder="So‘z qidirish...">
+                </div>
+                <div class="vocabulary-grid" id="hubVocabularyGrid"></div>
+            </div>
+        </section>
+
+        <!-- WRITING PAD / CANVAS -->
+        <section id="page-writing-pad" class="page-section">
+            <div class="container section-padding">
+                <div class="section-title-wrapper">
+                    <h2 data-i18n="writing_title">Harf Yozishni O‘rganish (Canvas)</h2>
+                    <p data-i18n="writing_subtitle">Sichqoncha yoki barmoq yordamida harflarni yozib mashq qiling.</p>
+                </div>
+                
+                <div class="writing-workspace">
+                    <div class="writing-controls-card">
+                        <div class="form-group">
+                            <label data-i18n="sel_lang_write">Tilni tanlang:</label>
+                            <select id="writeLangSelect" class="form-input"></select>
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="sel_letter_write">Mashq qilinadigan harf:</label>
+                            <select id="writeLetterSelect" class="form-input"></select>
+                        </div>
+                        <div class="target-letter-display">
+                            <span id="targetLetterBox">A</span>
+                            <small data-i18n="target_box_hint">Namuna bo‘yicha yozing</small>
+                        </div>
+                        <button class="btn btn-outline w-100 mt-3" id="toggleGuideBtn"><i class="fa-solid fa-eye"></i> <span data-i18n="toggle_guide">Namuna</span></button>
+                    </div>
+
+                    <div class="canvas-card">
+                        <div class="canvas-wrapper">
+                            <canvas id="writingCanvas" width="400" height="400"></canvas>
+                            <div class="canvas-guide-overlay" id="canvasGuideOverlay">A</div>
+                        </div>
+                        <div class="canvas-actions">
+                            <button class="btn btn-danger" id="clearCanvasBtn"><i class="fa-solid fa-eraser"></i> <span data-i18n="btn_clear">Tozalash</span></button>
+                            <button class="btn btn-primary" id="checkWritingBtn"><i class="fa-solid fa-check"></i> <span data-i18n="btn_finish">Tekshirish</span></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- QUIZZES -->
+        <section id="page-quizzes" class="page-section">
+            <div class="container section-padding">
+                <div class="section-title-wrapper">
+                    <h2 data-i18n="quizzes_title">Interaktiv Testlar va O‘yinlar</h2>
+                    <p data-i18n="quizzes_subtitle">Bilimingizni sinab ko‘ring va ballar to‘plang.</p>
+                </div>
+
+                <div class="quiz-hub" id="quizHub">
+                    <div class="quiz-card-select" onclick="startQuiz('letter')">
+                        <i class="fa-solid fa-font"></i>
+                        <h3 data-i18n="quiz_1_title">Harfni Topish</h3>
+                        <p data-i18n="quiz_1_desc">Eshitilgan yoki ko‘rsatilgan harfning talaffuzini toping.</p>
+                        <button class="btn btn-primary mt-3" data-i18n="btn_start_quiz">Boshlash</button>
+                    </div>
+                    <div class="quiz-card-select" onclick="startQuiz('translation')">
+                        <i class="fa-solid fa-language"></i>
+                        <h3 data-i18n="quiz_2_title">So‘zni Tarjima Qilish</h3>
+                        <p data-i18n="quiz_2_desc">Chet tilidagi so‘zlarning o‘zbekcha ma'nosini toping.</p>
+                        <button class="btn btn-primary mt-3" data-i18n="btn_start_quiz">Boshlash</button>
+                    </div>
+                </div>
+
+                <div class="active-quiz-container" id="activeQuizContainer" style="display: none;">
+                    <div class="quiz-header-status">
+                        <span id="quizScoreDisplay">Ball: 0</span>
+                        <span id="quizProgressDisplay">Savol: 1/5</span>
+                        <button class="btn btn-outline btn-sm" onclick="exitQuiz()"><i class="fa-solid fa-xmark"></i> <span data-i18n="exit_quiz">Chiqish</span></button>
+                    </div>
+                    <div class="quiz-body-card" id="quizBodyCard"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="page-about" class="page-section">
+            <div class="container section-padding">
+                <div class="section-title-wrapper">
+                    <h2 data-i18n="about_title">Platforma Haqida</h2>
+                    <p data-i18n="about_subtitle">WORLD ALPHABET - dunyo tillarini o‘rganishdagi eng zamonaviy yordamchi.</p>
+                </div>
+                <div class="grammar-card">
+                    <h4 data-i18n="about_heading">Dunyo tillarini harflardan boshlang!</h4>
+                    <p data-i18n="about_text">Ushbu platforma 30 ta eng mashhur tilda mukammal bilim olishingiz uchun yaratilgan. Har bir harf, so‘z va talaffuz professional darajada tayyorlangan.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAVORITES -->
+        <section id="page-favorites" class="page-section">
+            <div class="container section-padding">
+                <div class="section-title-wrapper">
+                    <h2 data-i18n="fav_title">Saqlangan Sevimlilar</h2>
+                    <p data-i18n="fav_subtitle">Siz belgilagan sevimli tillar.</p>
+                </div>
+                <div class="languages-grid" id="favoriteLanguagesGrid"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-col">
+                <a href="#home" class="logo">
+                    <i class="fa-solid fa-globe"></i>
+                    <span>WORLD <strong>ALPHABET</strong></span>
+                </a>
+                <p data-i18n="footer_desc">Dunyo tillarini harflardan boshlang! Barcha huquqlar himoyalangan © 2026.</p>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer_links">Tezkor havolalar</h4>
+                <ul>
+                    <li><a href="#languages" onclick="switchPage('languages')">Tillar</a></li>
+                    <li><a href="#countries" onclick="switchPage('countries')">Mamlakatlar</a></li>
+                    <li><a href="#quizzes" onclick="switchPage('quizzes')">Testlar</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer_social">Ijtimoiy tarmoqlar</h4>
+                <div class="social-links">
+                    <a href="#" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== LETTER MODAL ==================== -->
+    <div class="modal-overlay" id="letterModal">
+        <div class="modal-card">
+            <button class="modal-close" id="closeLetterModal">&times;</button>
+            <div class="modal-body" id="letterModalBody"></div>
+        </div>
+    </div>
+
+    <!-- JavaScript File -->
+    <script src="./index.js"></script>
+</body>
+</html>
